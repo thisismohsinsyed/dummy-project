@@ -1,0 +1,8 @@
+Method,Path,Function,Purpose,Dependencies
+GET,/,root,"Return API metadata and discoverable endpoints","FastAPI app only"
+GET,/long_term/scenarios,get_scenarios,"List unique scenario mean/spread combinations","load_data(), pandas library CSV"
+GET,/long_term/paths,get_scenario_data,"Fetch scenario statistics, envelope data, and sample paths","load_data(), numpy/pandas, Long Term CSV artifacts"
+GET,/health,health_check,"Report service status and dataset availability","load_data(), cached DataFrames"
+GET,/short_term/levels,get_short_term_levels,"Expose default short-term crisis parameter sets","short_term_crisis_generator.default_param_sets()"
+GET,/short_term/baseline,get_short_term_baseline,"Serve normal vs fragile monthly comparison table","load_short_term_baseline(), pandas loaded from normal_vs_fragile_table.csv"
+GET,/short_term/demo_summary,short_term_demo_summary,"Generate on-demand crisis path summaries","short_term_crisis_generator utilities, pandas, numpy"

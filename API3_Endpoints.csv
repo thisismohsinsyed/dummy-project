@@ -1,0 +1,7 @@
+Method,Path,Function,Purpose,Dependencies
+GET,/supply-chain/health,health,"Simple service heartbeat","None"
+GET,/supply-chain/functions,functions,"Expose LLM function metadata","helpers.FUNCTION_DEFINITIONS"
+GET,/supply-chain/stock-history,stock_history,"Fetch OHLCV time series for ticker","yfinance, pandas"
+GET,/supply-chain/products,products,"List products mapped to ticker","helpers.get_products_by_company(), CSV catalogs"
+GET,/supply-chain/trace,trace,"Trace multi-tier supply chain graph","helpers.trace_supply_chain(), NetworkX, SentenceTransformer embeddings"
+POST,/supply-chain/scenario-trace,scenario_trace_endpoint,"Scenario-based supply-chain analysis with optional portfolio upload","helpers.scenario_trace(), auth.login_required dependency, tempfile & JSON handling"

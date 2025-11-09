@@ -1,0 +1,48 @@
+                 ┌──────────────────────────────┐
+                 │        Client Apps           │
+                 │  (Web, CLI, Partner APIs)    │
+                 └──────────────┬───────────────┘
+                                │ HTTPS
+                                ▼
+        ┌──────────────────────────────────────────────────┐
+        │           Unified FastAPI Gateway (8000)         │
+        │ ┌──────────────────────────────────────────────┐ │
+        │ │  Middleware Stack                            │ │
+        │ │  - CORS                                      │ │
+        │ │  - Request ID                                │ │
+        │ │  - Logging (structured)                      │ │
+        │ │  - Rate Limiter                              │ │
+        │ │  - Error Normalizer                          │ │
+        │ └──────────────────────────────────────────────┘ │
+        │        │                │                 │      │
+        │        │                │                 │      │
+        │  ┌──────▼──────┐ ┌──────▼────────┐ ┌──────▼─────┐│
+        │  │ Models      │ │ Latent Factor │ │ SupplyChain││
+        │  │ Router      │ │ Router        │ │ Router     ││
+        │  └──────┬──────┘ └──────┬────────┘ └──────┬─────┘│
+        │         │               │                 │      │
+        └─────────┼───────────────┼─────────────────┼──────┘
+                  │               │                 │
+       ┌──────────▼──────┐ ┌──────▼────────────┐ ┌──▼─────────────────┐
+       │ Async Client    │ │ Async Client      │ │ Async Client       │
+       │ short_long_term │ │ latent_factor     │ │ supply_chain       │
+       │  (httpx)        │ │  (httpx)          │ │  (httpx)           │
+       └──────────┬──────┘ └────────┬──────────┘ └────────┬───────────┘
+                  │                 │                      │
+     ┌────────────▼────────┐ ┌──────▼────────────────┐ ┌──▼────────────────┐
+     │ Fast_Api_Short_Term │ │ Latent_Factor_Model   │ │ supplychain_service│
+     │ _Long_Term_Model    │ │ _Supply_Chain_Data    │ │ _Fast_Api          │
+     │ (8001)              │ │ (8002)                │ │ (8003)             │
+     └────────────┬────────┘ └────────┬──────────────┘ └────────┬──────────┘
+                  │                   │                          │
+      ┌───────────▼──────────┐ ┌──────▼─────────────┐ ┌──────────▼─────────┐
+      │ CSV Libraries        │ │ Sparse Matrices &  │ │ CSV Catalogs,      │
+      │ (Long Term Model)    │ │ Artifacts (.npz/.npy) │ SQLite DB, ML models │
+      └──────────────────────┘ └────────────────────┘ └────────────────────┘
+
+        ┌────────────────────────────────────────────────────┐
+        │ Observability                                      │
+        │  - Gateway logs (JSON) → file / log shipper        │
+        │  - Combined health & readiness endpoints           │
+        │  - Metrics hooks for latency per service client    │
+        └────────────────────────────────────────────────────┘

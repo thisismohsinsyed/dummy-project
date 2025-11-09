@@ -1,0 +1,13 @@
+{
+  "build_id": "20251103T003453Z",
+  "n_firms": 1455,
+  "p_products": 3826,
+  "d": 20,
+  "beta": 0.3,
+  "config_hash": "7efe28587860",
+  "timings_sec": 6.305,
+  "warnings": [
+    "Firms with a single product in R: 257",
+    "T1 row sums before rescale — below 1: 2708, above 1: 2"
+  ]
+}
